@@ -1,0 +1,111 @@
+/* ========================================== */
+/* 2D ADVENTURE GAME                          */
+/* ========================================== */
+.adventure-game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100vw;
+    background-color: #111;
+}
+
+/* The 20x12 Grid Map */
+.adv-grid {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    gap: 2px;
+    background: #000;
+    border: 8px solid var(--card-border);
+    border-radius: 10px;
+    width: 95vw;
+    max-width: 1600px;
+    aspect-ratio: 20 / 12;
+}
+
+/* Tile Styles */
+.adv-tile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.adv-walkable { 
+    background-color: #3a5a40; /* Fallback Grass */
+    background-image: url('grass.png'); 
+}
+.adv-wall { 
+    background-color: #5e503f; /* Fallback Wall */
+    background-image: url('wall.png'); 
+}
+.adv-encounter { 
+    background-color: #3a5a40; /* Kept same as walkable so it remains hidden */
+    background-image: url('grass.png'); 
+}
+.adv-start { 
+    background-color: #2a9d8f; /* Fallback Start */
+    background-image: url('start.png'); 
+}
+.adv-end { 
+    background-color: #e76f51; /* Fallback Finish */
+    background-image: url('end.png'); 
+}
+
+.adv-fog {
+    background-image: none !important;
+    background-color: #000 !important;
+}
+
+.adv-dim {
+    filter: brightness(0.3); /* Dims the tile instead of blacking it out */
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* Encounter Modal */
+#adv-encounter-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    text-align: center;
+    padding: 4rem;
+}
+
+#adv-encounter-modal, 
+#adv-encounter-modal * {
+    font-family: 'Press Start 2P', cursive !important;
+}
+
+#adv-encounter-modal .main-title {
+    font-size: 3rem;
+}
+
+#adv-question-text {
+    font-size: 2rem;
+    line-height: 1.5;
+    color: var(--card-bg-revealed);
+    margin-bottom: 2rem;
+}
+
+#adv-answer-text {
+    font-size: 2rem;
+    line-height: 1.5;
+    color: var(--card-bg-revealed);
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px #000;
+}

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youth Group Feud</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========================================== -->
+    <!-- MAIN HUB SCREEN (Game Selection)           -->
+    <!-- ========================================== -->
+    <div id="main-hub-screen" class="screen-container">
+        <h1 class="main-title">Youth Group Games</h1>
+        <div class="hub-buttons">
+            <button class="btn" onclick="window.location.href='feud/feud.html'">Youth Group Feud</button>
+            <button class="btn" onclick="window.location.href='jeopardy/jeopardy.html'">Bible Jeopardy</button>
+            <button class="btn" onclick="window.location.href='zoomed-in/zoomed-in.html'">Zoomed In</button>
+            <button class="btn" onclick="window.location.href='hot-seat/hot-seat.html'">Hot Seat</button>
+            <button class="btn" onclick="window.location.href='adventure/adventure.html'">2D Adventure</button>
+            <button class="btn" disabled>Coming Soon</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- FEUD START SCREEN                          -->
+    <!-- ========================================== -->
+    <div id="feud-start-screen" class="screen-container hidden">
+        <h1 class="main-title">Youth Group Feud</h1>
+        <div class="menu-buttons">
+            <div class="team-selector">
+                <span>Teams:</span>
+                <label><input type="radio" name="feud-teams" value="2" checked> 2</label>
+                <label><input type="radio" name="feud-teams" value="3"> 3</label>
+                <label><input type="radio" name="feud-teams" value="4"> 4</label>
+            </div>
+            <div id="feud-team-names-container" class="team-names-container"></div>
+            <button id="btn-default-game" class="btn">Play Baptist Catechism Edition</button>
+            <button id="btn-custom-game" class="btn">Make Your Own Game</button>
+            <button id="btn-print-default" class="btn small" style="background-color: #555; border-color: #777; margin-top: 1rem;">Print Answer Sheet</button>
+            <button id="btn-back-to-hub" class="btn small" style="margin-top: 2rem;">Back to Main Hub</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CUSTOM GAME CREATOR                        -->
+    <!-- ========================================== -->
+    <div id="custom-creator-screen" class="screen-container hidden">
+        <h1 class="main-title" style="font-size: 3rem;">Create Custom Game</h1>
+        <div class="creator-form">
+            <div class="form-group">
+                <label>Question:</label>
+                <input type="text" id="custom-question" placeholder="Enter question text...">
+            </div>
+            
+            <div class="answers-creator">
+                <h3>Answers (Max 8)</h3>
+                <div class="form-group row" style="margin-top: 1rem;">
+                    <input type="text" id="custom-answer-text" placeholder="Answer text...">
+                    <input type="number" id="custom-answer-points" placeholder="Points" min="1" max="100">
+                    <button id="btn-add-answer" class="btn small">Add</button>
+                </div>
+                <ul id="custom-answers-list"></ul>
+            </div>
+            
+            <button id="btn-save-question" class="btn">Save Question to Game</button>
+            
+            <div class="file-ops-container">
+                <button id="btn-save-to-file" class="btn small" style="background: #4a90e2; border-color: #fff;">Save to File</button>
+                <label for="load-from-file-input" class="btn small" style="background: #f5a623; border-color: #fff;">Load from File</label>
+                <button id="btn-print-custom" class="btn small" style="background-color: #555; border-color: #777;">Print Answers</button>
+                <!-- This input is hidden and triggered by the label -->
+                <input type="file" id="load-from-file-input" class="hidden" accept=".json">
+            </div>
+
+            <div class="game-summary">
+                <h3>Questions in Game: <span id="custom-q-count">0</span></h3>
+            </div>
+            
+            <div id="saved-questions-container">
+                <h4>Saved Questions</h4>
+                <ul id="saved-questions-list">
+                    <!-- Saved questions will be populated here by JS -->
+                </ul>
+            </div>
+
+            <button id="btn-start-custom" class="btn start-btn" disabled>Start Custom Game</button>
+            <button id="btn-back-to-feud" class="btn small" style="margin-top: 1rem; width: 100%; background: #333; border-color: #555;">Back to Feud Menu</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JEOPARDY START SCREEN                      -->
+    <!-- ========================================== -->
+    <div id="jeopardy-start-screen" class="screen-container hidden">
+        <h1 class="main-title">Bible Jeopardy</h1>
+        <div class="menu-buttons">
+            <div class="team-selector">
+                <span>Teams:</span>
+                <label><input type="radio" name="jeopardy-teams" value="2"> 2</label>
+                <label><input type="radio" name="jeopardy-teams" value="3"> 3</label>
+                <label><input type="radio" name="jeopardy-teams" value="4" checked> 4</label>
+            </div>
+            <div id="jeopardy-team-names-container" class="team-names-container"></div>
+            <button id="btn-jeopardy-default" class="btn">Play Baptist Catechism Edition</button>
+            <button id="btn-jeopardy-custom" class="btn">Make Your Own Game</button>
+            <button id="btn-print-jeopardy-default" class="btn small" style="background-color: #555; border-color: #777; margin-top: 1rem;">Print Answer Sheet</button>
+            <button id="btn-jeopardy-back" class="btn small" style="margin-top: 2rem;">Back to Main Hub</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JEOPARDY CREATOR SCREEN                    -->
+    <!-- ========================================== -->
+    <div id="jeopardy-creator-screen" class="screen-container hidden">
+        <h1 class="main-title" style="font-size: 3rem;">Create Jeopardy Game</h1>
+        <div class="creator-form" style="max-width: 900px;">
+            <div class="form-group row">
+                <input type="text" id="j-cat-title" placeholder="Enter New Category Title...">
+                <button id="j-btn-add-cat" class="btn small">Add Category</button>
+            </div>
+            <div class="file-ops-container">
+                <button id="j-btn-save-to-file" class="btn small" style="background: #4a90e2; border-color: #fff;">Save to File</button>
+                <label for="j-load-from-file-input" class="btn small" style="background: #f5a623; border-color: #fff;">Load from File</label>
+                <button id="btn-print-jeopardy-custom" class="btn small" style="background-color: #555; border-color: #777;">Print Custom Answers</button>
+                <!-- This input is hidden and triggered by the label -->
+                <input type="file" id="j-load-from-file-input" class="hidden" accept=".json">
+            </div>
+            <div id="j-categories-container">
+                <!-- Custom category editors will be injected here -->
+            </div>
+            <button id="btn-jeopardy-start-custom" class="btn start-btn" disabled>Start Custom Game</button>
+            <button id="btn-jeopardy-creator-back" class="btn small" style="margin-top: 1rem; width: 100%; background: #333; border-color: #555;">Back to Jeopardy Menu</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JEOPARDY GAME SCREEN                       -->
+    <!-- ========================================== -->
+    <div id="jeopardy-game-screen" class="game-container hidden">
+        <button id="jeopardy-ingame-back-btn" class="btn small back-to-hub-ingame">HUB</button>
+        <main id="jeopardy-board" class="jeopardy-board">
+            <!-- Jeopardy board will be injected here -->
+        </main>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JEOPARDY QUESTION OVERLAY                  -->
+    <!-- ========================================== -->
+    <div id="jeopardy-question-screen" class="screen-container hidden" style="position: fixed; top: 0; left: 0; background: rgba(0,0,0,0.9); z-index: 2000;">
+        <div class="j-question-content">
+            <p id="jeopardy-question-text">This is where the question (which is technically the answer) will appear for the contestants to see.</p>
+            <p id="jeopardy-answer-text" class="hidden">What is the correct response (which is technically the question)?</p>
+            <div class="j-question-controls">
+                <button id="btn-reveal-answer" class="btn">Reveal Correct Response</button>
+                <button id="btn-close-question" class="btn" style="background: #d0021b;">Close & Return to Board</button>
+            </div>
+            <div id="jeopardy-scoring-controls" class="j-scoring-controls">
+                <!-- Scoring buttons will be injected here by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JEOPARDY DAILY DOUBLE OVERLAY              -->
+    <!-- ========================================== -->
+    <div id="jeopardy-daily-double-screen" class="screen-container hidden" style="position: fixed; top: 0; left: 0; background: rgba(0,0,0,0.95); z-index: 2001;">
+        <div class="j-daily-double-content">
+            <h1 class="daily-double-title">DAILY DOUBLE!</h1>
+            <p>Which team is answering?</p>
+            <div id="daily-double-team-selector" class="daily-double-teams">
+                <!-- Team buttons will be injected here -->
+            </div>
+            <div id="daily-double-wager-container" class="hidden">
+                <p>Team <span id="daily-double-team-num">X</span>, enter your wager (max <span id="daily-double-max-wager">0</span>):</p>
+                <input type="number" id="daily-double-wager-input" min="5">
+                <button id="btn-set-wager" class="btn">Set Wager & Show Clue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ZOOMED IN START SCREEN                     -->
+    <!-- ========================================== -->
+    <div id="zoomed-in-start-screen" class="screen-container hidden">
+        <h1 class="main-title">Zoomed In</h1>
+        <div class="menu-buttons">
+            <div class="team-selector">
+                <span>Teams:</span>
+                <label><input type="radio" name="zoomed-in-teams" value="2"> 2</label>
+                <label><input type="radio" name="zoomed-in-teams" value="3"> 3</label>
+                <label><input type="radio" name="zoomed-in-teams" value="4" checked> 4</label>
+            </div>
+            <div id="zoomed-in-team-names-container" class="team-names-container"></div>
+            
+            <div class="image-uploader">
+                <h3>Upload Images for the Game</h3>
+                <label for="image-upload-input" class="btn">Select Image Files</label>
+                <input type="file" id="image-upload-input" class="hidden" multiple accept="image/jpeg, image/png, image/gif, image/webp">
+                <ul id="image-file-list"></ul>
+            </div>
+
+            <button id="btn-start-zoomed-in" class="btn start-btn" disabled>Start Game</button>
+            <button id="zoomed-in-back-to-hub" class="btn small" style="margin-top: 1rem;">Back to Main Hub</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ZOOMED IN GAME SCREEN                      -->
+    <!-- ========================================== -->
+    <div id="zoomed-in-game-screen" class="game-container hidden">
+        <button id="zoomed-in-ingame-back-btn" class="btn small back-to-hub-ingame">HUB</button>
+        <button id="zoomed-in-next-btn" class="btn small next-image-btn">Next &rarr;</button>
+        <div id="zoom-image-container">
+            <img id="zoom-image" src="" alt="Zoomed In Image">
+        </div>
+    </div>
+
+    <!-- ZOOMED IN HOST CONTROLS -->
+    <div id="zoomed-in-host-controls" class="hidden host-controls-overlay">
+        <strong>Host Controls:</strong>
+        [Right Arrow]: Zoom Out | [Left Arrow / Space]: Next Image | Click +/- on Scoreboard to Award Points
+    </div>
+
+    <!-- ========================================== -->
+    <!-- HOST CONTROLS CHEAT SHEET (Visible to Host)-->
+    <!-- ========================================== -->
+    <div id="host-controls" class="hidden">
+        <strong>Host Controls:</strong> 
+        [1-8] or Click Card: Reveal Answer | 
+        [X] or Click Top Right: Strike | 
+        [C]: Clear Strikes | 
+        Click Team Score: Award Bank | 
+        [Space] or Click Question: Next Question
+    </div>
+
+    <!-- ========================================== -->
+    <!-- STRIKE OVERLAY (Flashes on screen)         -->
+    <!-- ========================================== -->
+    <div id="strike-overlay" class="hidden">
+        <div id="strike-container"></div>
+    </div>
+
+    <div id="game-screen" class="game-container hidden">
+        <button id="feud-ingame-back-btn" class="btn small back-to-hub-ingame">HUB</button>
+        
+        <!-- ========================================== -->
+        <!-- HEADER: QUESTION & BANK                    -->
+        <!-- ========================================== -->
+        <header class="game-header">
+            <h1 id="question-text">Loading Question...</h1>
+            <div class="bank-container">
+                <h2>Points in Play: <span id="round-bank">0</span></h2>
+            </div>
+            <!-- Persistent Strike Indicator (Top Right) -->
+            <div id="persistent-strikes" class="persistent-strikes"></div>
+        </header>
+
+        <!-- ========================================== -->
+        <!-- MAIN GAME BOARD (Survey Answers)           -->
+        <!-- ========================================== -->
+        <main id="game-board" class="game-board">
+            <!-- Answer cards will be injected here via JavaScript -->
+        </main>
+
+        <!-- ========================================== -->
+        <!-- FEUD SCOREBOARD (Teams 1 & 2)              -->
+        <!-- ========================================== -->
+        <footer class="scoreboard" id="feud-scoreboard">
+            <div class="team-score" id="team1-container">
+                <h2>Team 1</h2>
+                <div class="score" id="team1-score">0</div>
+            </div>
+            <div class="team-score" id="team2-container">
+                <h2>Team 2</h2>
+                <div class="score" id="team2-score">0</div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- GAME OVER SCREEN (Universal)               -->
+    <!-- ========================================== -->
+    <div id="game-over-screen" class="screen-container hidden">
+        <h1 class="main-title">GAME OVER</h1>
+        <div id="final-scores-container" class="team-names-container" style="background: none;">
+            <!-- Final scores will be injected here -->
+        </div>
+        <h2 id="winner-announcement"></h2>
+        <div class="menu-buttons">
+            <button id="game-over-play-again-btn" class="btn">Play Again</button>
+            <button id="game-over-main-hub-btn" class="btn">Main Hub</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PRINTABLE ANSWER SHEET CONTAINER           -->
+    <!-- ========================================== -->
+    <div id="printable-answer-sheet">
+        <!-- Content generated by JS -->
+    </div>
+
+    <!-- ========================================== -->
+    <!-- UNIVERSAL SCOREBOARD (For Jeopardy)        -->
+    <!-- ========================================== -->
+    <footer id="universal-scoreboard" class="scoreboard hidden">
+        <!-- Team score pods will be injected here by JS -->
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- AUDIO ASSETS                               -->
+    <!-- ========================================== -->
+    <audio id="audio-ding" src="audio/ding.mp3" preload="auto"></audio>
+    <audio id="audio-buzzer" src="audio/buzzer.mp3" preload="auto"></audio>
+    <audio id="audio-times-up" src="audio/buzzer.mp3" preload="auto"></audio>
+    <audio id="audio-dd" src="audio/daily-double.mp3" preload="auto"></audio>
+
+    <!-- Game Data Files -->
+    <script src="feud-data.js"></script>
+    <script src="jeopardy-data.js"></script>
+    <script src="hot-seat-data.js"></script>
+    <!-- Game Logic Files -->
+    <script src="script.js"></script>
+    <script src="feud-script.js"></script>
+    <script src="jeopardy-script.js"></script>
+    <script src="zoomed-in-script.js"></script>
+    <script src="hot-seat-script.js"></script>
+</body>
+</html>

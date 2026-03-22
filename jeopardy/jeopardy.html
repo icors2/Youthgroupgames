@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bible Jeopardy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="jeopardy.css">
+</head>
+<body>
+    <div id="jeopardy-start-screen" class="screen-container">
+        <h1 class="main-title">Bible Jeopardy</h1>
+        <div class="menu-buttons">
+            <div class="team-selector">
+                <span>Teams:</span>
+                <label><input type="radio" name="jeopardy-teams" value="2"> 2</label>
+                <label><input type="radio" name="jeopardy-teams" value="3"> 3</label>
+                <label><input type="radio" name="jeopardy-teams" value="4" checked> 4</label>
+            </div>
+            <div id="jeopardy-team-names-container" class="team-names-container"></div>
+            <button id="btn-jeopardy-default" class="btn">Play Baptist Catechism Edition</button>
+            <button id="btn-jeopardy-custom" class="btn">Make Your Own Game</button>
+            <button id="btn-print-jeopardy-default" class="btn small" style="background-color: #555; border-color: #777; margin-top: 1rem;">Print Answer Sheet</button>
+            <button id="btn-jeopardy-back" class="btn small" style="margin-top: 2rem;">Back to Main Hub</button>
+        </div>
+    </div>
+
+    <div id="jeopardy-creator-screen" class="screen-container hidden">
+        <h1 class="main-title" style="font-size: 3rem;">Create Jeopardy Game</h1>
+        <div class="creator-form" style="max-width: 900px;">
+            <div class="form-group row">
+                <input type="text" id="j-cat-title" placeholder="Enter New Category Title...">
+                <button id="j-btn-add-cat" class="btn small">Add Category</button>
+            </div>
+            <div class="file-ops-container">
+                <button id="j-btn-save-to-file" class="btn small" style="background: #4a90e2; border-color: #fff;">Save to File</button>
+                <label for="j-load-from-file-input" class="btn small" style="background: #f5a623; border-color: #fff;">Load from File</label>
+                <button id="btn-print-jeopardy-custom" class="btn small" style="background-color: #555; border-color: #777;">Print Custom Answers</button>
+                <input type="file" id="j-load-from-file-input" class="hidden" accept=".json">
+            </div>
+            <div id="j-categories-container"></div>
+            <button id="btn-jeopardy-start-custom" class="btn start-btn" disabled>Start Custom Game</button>
+            <button id="btn-jeopardy-creator-back" class="btn small" style="margin-top: 1rem; width: 100%; background: #333; border-color: #555;">Back to Jeopardy Menu</button>
+        </div>
+    </div>
+
+    <div id="jeopardy-game-screen" class="game-container hidden">
+        <button id="jeopardy-ingame-back-btn" class="btn small back-to-hub-ingame">HUB</button>
+        <main id="jeopardy-board" class="jeopardy-board"></main>
+    </div>
+
+    <div id="jeopardy-question-screen" class="screen-container hidden" style="position: fixed; top: 0; left: 0; background: rgba(0,0,0,0.9); z-index: 2000;">
+        <div class="j-question-content">
+            <p id="jeopardy-question-text"></p>
+            <p id="jeopardy-answer-text" class="hidden"></p>
+            <div class="j-question-controls"><button id="btn-reveal-answer" class="btn">Reveal Correct Response</button><button id="btn-close-question" class="btn" style="background: #d0021b;">Close & Return to Board</button></div>
+            <div id="jeopardy-scoring-controls" class="j-scoring-controls"></div>
+        </div>
+    </div>
+
+    <div id="jeopardy-daily-double-screen" class="screen-container hidden" style="position: fixed; top: 0; left: 0; background: rgba(0,0,0,0.95); z-index: 2001;">
+        <div class="j-daily-double-content">
+            <h1 class="daily-double-title">DAILY DOUBLE!</h1><p>Which team is answering?</p>
+            <div id="daily-double-team-selector" class="daily-double-teams"></div>
+            <div id="daily-double-wager-container" class="hidden">
+                <p>Team <span id="daily-double-team-num">X</span>, enter your wager (max <span id="daily-double-max-wager">0</span>):</p>
+                <input type="number" id="daily-double-wager-input" min="5">
+                <button id="btn-set-wager" class="btn">Set Wager & Show Clue</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="universal-scoreboard" class="scoreboard hidden"></footer>
+    <div id="game-over-screen" class="screen-container hidden"><h1 class="main-title">GAME OVER</h1><div id="final-scores-container" class="team-names-container" style="background: none;"></div><h2 id="winner-announcement"></h2><div class="menu-buttons"><button id="game-over-play-again-btn" class="btn">Play Again</button><button id="game-over-main-hub-btn" class="btn">Main Hub</button></div></div>
+    <div id="printable-answer-sheet"></div>
+    <audio id="audio-ding" src="../audio/ding.mp3" preload="auto"></audio><audio id="audio-buzzer" src="../audio/buzzer.mp3" preload="auto"></audio><audio id="audio-dd" src="../audio/daily-double.mp3" preload="auto"></audio>
+    <script src="jeopardy-data.js"></script><script src="jeopardy-script.js"></script>
+</body></html>

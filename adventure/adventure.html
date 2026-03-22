@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Adventure</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="adventure.css">
+    <style>
+        /* Custom Sprite Integrations */
+        .adv-player {
+            background-image: url('noah.png');
+            background-size: auto 90%; /* Scales the height to fit the tile */
+            background-position: 0% 50%; /* Focuses on the leftmost "Stance" sprite */
+            background-repeat: no-repeat;
+        }
+        
+        .adv-encounter-content {
+            background-image: url('tablets.png');
+            background-size: 200% 100%; /* Stretches the image so we only see the left half (the tablet) */
+            background-position: left center;
+            background-repeat: no-repeat;
+            width: 80vw;
+            max-width: 900px;
+            aspect-ratio: 4 / 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 5% 10%;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <!-- ADVENTURE START SCREEN -->
+    <div id="adventure-start-screen" class="screen-container">
+        <h1 class="main-title">2D Adventure</h1>
+        <div class="menu-buttons">
+            <div class="form-group" style="align-items: center; margin-bottom: 1.5rem;">
+                <label style="cursor: pointer; display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem; color: #fff;">
+                    <input type="checkbox" id="adv-fog-of-war" style="width: 25px; height: 25px;"> Enable Fog of War
+                </label>
+            </div>
+            <button id="adv-btn-default" class="btn">Play Default Game</button>
+            <button id="adv-btn-custom" class="btn">Make Your Own Encounters</button>
+            <button id="adv-btn-back-hub" class="btn small" style="margin-top: 2rem;">Back to Main Hub</button>
+        </div>
+    </div>
+
+    <!-- ADVENTURE CREATOR SCREEN -->
+    <div id="adventure-creator-screen" class="screen-container hidden">
+        <h1 class="main-title" style="font-size: 3rem;">Custom Encounters</h1>
+        <div class="creator-form">
+            <div class="form-group">
+                <label>Encounter Question:</label>
+                <input type="text" id="adv-custom-q" placeholder="Enter trivia question...">
+            </div>
+            <div class="form-group row" style="margin-top: 1rem;">
+                <input type="text" id="adv-custom-a" placeholder="Enter answer...">
+                <button id="adv-btn-add-q" class="btn small">Add</button>
+            </div>
+            <div class="answers-creator" style="margin-top: 1rem;">
+                <h4>Saved Encounters (<span id="adv-q-count">0</span>)</h4>
+                <ul id="adv-custom-list" style="max-height: 200px; overflow-y: auto; list-style: none; padding: 0; margin-top: 10px;"></ul>
+            </div>
+            <button id="adv-btn-start-custom" class="btn start-btn" disabled>Start Custom Game</button>
+            <button id="adv-btn-creator-back" class="btn small" style="margin-top: 1rem; width: 100%; background: #333; border-color: #555;">Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- MAIN GAME SCREEN -->
+    <div id="adventure-screen" class="adventure-game-container hidden">
+        <button id="adv-back-to-hub" class="btn small back-to-hub-ingame">HUB</button>
+        
+        <!-- The Map Grid -->
+        <div id="adv-map-container" class="adv-grid">
+            <!-- Tiles injected by JS -->
+        </div>
+
+        <!-- Host Controls Overlay -->
+        <div class="host-controls-overlay">
+            <strong>Host Controls:</strong> [Arrow Keys]: Move Character
+        </div>
+    </div>
+
+    <!-- ENCOUNTER MODAL (Hidden by default) -->
+    <div id="adv-encounter-modal" class="hidden">
+        <div class="adv-encounter-content">
+            <h1 class="main-title" style="margin-bottom: 0;">ENCOUNTER!</h1>
+            <h2 id="adv-question-text" style="color: #fff; text-shadow: 2px 2px 4px #000; margin-top: 1rem;">Loading Question...</h2>
+            <h3 id="adv-answer-text" class="hidden">Loading Answer...</h3>
+            <div style="font-size: 1.5rem; padding: 15px; background: rgba(0,0,0,0.7); border-radius: 10px; margin-top: 2rem;">
+                <strong>Host Controls:</strong> [Space]: Reveal Answer | [Y]: Correct | [N]: Incorrect
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="adventure-data.js"></script>
+    <script src="adventure-script.js"></script>
+</body>
+</html>

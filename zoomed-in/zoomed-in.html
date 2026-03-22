@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoomed In</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="zoomed-in.css">
+</head>
+<body>
+    <div id="zoomed-in-start-screen" class="screen-container">
+        <h1 class="main-title">Zoomed In</h1>
+        <div class="menu-buttons">
+            <div class="team-selector">
+                <span>Teams:</span>
+                <label><input type="radio" name="zoomed-in-teams" value="2"> 2</label>
+                <label><input type="radio" name="zoomed-in-teams" value="3"> 3</label>
+                <label><input type="radio" name="zoomed-in-teams" value="4" checked> 4</label>
+            </div>
+            <div id="zoomed-in-team-names-container" class="team-names-container"></div>
+            <div class="image-uploader">
+                <h3>Upload Images for the Game</h3>
+                <label for="image-upload-input" class="btn">Select Image Files</label>
+                <input type="file" id="image-upload-input" class="hidden" multiple accept="image/jpeg, image/png, image/gif, image/webp">
+                <ul id="image-file-list"></ul>
+            </div>
+            <button id="btn-start-zoomed-in" class="btn start-btn" disabled>Start Game</button>
+            <button id="zoomed-in-back-to-hub" class="btn small" style="margin-top: 1rem;">Back to Main Hub</button>
+        </div>
+    </div>
+    <div id="zoomed-in-game-screen" class="game-container hidden">
+        <button id="zoomed-in-ingame-back-btn" class="btn small back-to-hub-ingame">HUB</button>
+        <button id="zoomed-in-next-btn" class="btn small next-image-btn">Next &rarr;</button>
+        <div id="zoom-image-container"><img id="zoom-image" src="" alt="Zoomed In Image"></div>
+    </div>
+    <div id="zoomed-in-host-controls" class="hidden host-controls-overlay"><strong>Host Controls:</strong> [Right Arrow]: Zoom Out | [Left Arrow / Space]: Next Image | Click +/- on Scoreboard to Award Points</div>
+    <footer id="universal-scoreboard" class="scoreboard hidden"></footer>
+    <div id="game-over-screen" class="screen-container hidden"><h1 class="main-title">GAME OVER</h1><div id="final-scores-container" class="team-names-container" style="background: none;"></div><h2 id="winner-announcement"></h2><div class="menu-buttons"><button id="game-over-play-again-btn" class="btn">Play Again</button><button id="game-over-main-hub-btn" class="btn">Main Hub</button></div></div>
+    <script src="zoomed-in-script.js"></script>
+</body></html>

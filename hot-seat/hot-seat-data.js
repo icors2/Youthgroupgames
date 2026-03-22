@@ -1,0 +1,37 @@
+// ==========================================
+// HOT SEAT - GAME DATA
+// ==========================================
+const hotSeatWords = [
+    "Moses",
+    "David",
+    "Esther",
+    "Peter",
+    "John the Baptist",
+    "Mary (mother of Jesus)",
+    "Joseph",
+    "Abraham",
+    "Sarah",
+    "Paul the Apostle",
+    "Samson",
+    "Delilah",
+    "Goliath",
+    "Noah",
+    "Adam",
+    "Eve",
+    "Cain",
+    "Abel",
+    "Daniel",
+    "Jonah",
+    "Ruth",
+    "Naomi",
+    "Elijah",
+    "Elisha",
+    "Isaiah",
+    "Jeremiah",
+    "Lazarus",
+    "Martha",
+    "Mary Magdalene",
+    "Judas Iscariot",
+    "King Solomon",
+    "Queen of Sheba"
+];

@@ -1,0 +1,73 @@
+/* ========================================== */
+/* YOUTH GROUP FEUD                           */
+/* ========================================== */
+.game-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px #000;
+}
+
+#question-text {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+#question-text:hover {
+    color: var(--card-bg-revealed);
+}
+
+.bank-container h2 {
+    font-size: 2.5rem;
+    color: var(--card-border);
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    flex: 1;
+    align-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.answer-card {
+    background: var(--card-bg-covered);
+    border: 6px solid var(--card-border);
+    border-radius: 15px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.answer-card.revealed {
+    background: var(--card-bg-revealed);
+    color: var(--text-dark);
+    justify-content: space-between;
+    padding: 0 2rem;
+    border-color: #fff;
+    transform: scale(1.02);
+    cursor: default;
+}
+
+.answer-text {
+    flex: 1;
+    text-align: left;
+}
+
+.answer-points {
+    border-left: 4px solid var(--text-dark);
+    padding-left: 1rem;
+    margin-left: 1rem;
+    width: 80px;
+    text-align: center;
+}
